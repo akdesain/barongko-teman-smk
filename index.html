@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#68b810" />
+  <title>Barongko — Teman Cerita Siswa SMK</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=7" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header class="top-bar">
+      <div class="brand">
+        <span class="status-dot" id="statusDot"></span>
+        <span class="brand-name" id="agentName">Barongko</span>
+        <span class="mode-badge" id="modeBadge">Mode Demo</span>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn" id="ttsToggleBtn" title="Suara Aktif/Nonaktif" aria-label="Toggle Suara">
+          <svg id="soundOnIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg id="soundOffIcon" class="hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+        <button class="icon-btn" id="settingsBtn" title="Pengaturan AI & Suara" aria-label="Pengaturan">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Mascot Stage -->
+    <main class="stage">
+      <div class="mascot-container" id="mascotContainer" data-state="idle">
+        <!-- Ambient Pulse Ring (visible when listening/speaking) -->
+        <div class="ambient-ring"></div>
+
+        <!-- SVG Character modeled after the green folded mascot -->
+        <svg class="mascot-svg" viewBox="0 0 360 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Karakter AI Interaktif">
+          <defs>
+            <!-- Soft ground shadow -->
+            <radialGradient id="groundShadow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="rgba(45, 75, 20, 0.22)" />
+              <stop offset="65%" stop-color="rgba(45, 75, 20, 0.08)" />
+              <stop offset="100%" stop-color="rgba(45, 75, 20, 0)" />
+            </radialGradient>
+
+            <!-- Felt green gradients -->
+            <linearGradient id="bodyMainGrad" x1="20%" y1="10%" x2="80%" y2="95%">
+              <stop offset="0%" stop-color="#9BE32C" />
+              <stop offset="55%" stop-color="#76CA14" />
+              <stop offset="100%" stop-color="#58A80A" />
+            </linearGradient>
+
+            <linearGradient id="leftFlapGrad" x1="0%" y1="20%" x2="100%" y2="85%">
+              <stop offset="0%" stop-color="#8BD722" />
+              <stop offset="100%" stop-color="#5AA80B" />
+            </linearGradient>
+
+            <linearGradient id="rightFlapGrad" x1="10%" y1="10%" x2="90%" y2="90%">
+              <stop offset="0%" stop-color="#A6EC38" />
+              <stop offset="100%" stop-color="#6BBF10" />
+            </linearGradient>
+
+            <linearGradient id="headbandGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#98DF2A" />
+              <stop offset="100%" stop-color="#68B810" />
+            </linearGradient>
+
+            <linearGradient id="mouthInsideGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#221216" />
+              <stop offset="100%" stop-color="#4A1C24" />
+            </linearGradient>
+
+            <!-- Jalangkote & Pinisi warm orange-gold gradients -->
+            <linearGradient id="orangeBodyGrad" x1="15%" y1="10%" x2="85%" y2="95%">
+              <stop offset="0%" stop-color="#FFB629" />
+              <stop offset="55%" stop-color="#F68A12" />
+              <stop offset="100%" stop-color="#D46506" />
+            </linearGradient>
+
+            <linearGradient id="sailGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FFF5DF" />
+              <stop offset="100%" stop-color="#F2DBA9" />
+            </linearGradient>
+
+            <!-- Lipa Sabbe magenta silk gradient -->
+            <linearGradient id="lipaGrad" x1="15%" y1="10%" x2="85%" y2="90%">
+              <stop offset="0%" stop-color="#F42B61" />
+              <stop offset="55%" stop-color="#D9164B" />
+              <stop offset="100%" stop-color="#A80B36" />
+            </linearGradient>
+
+            <filter id="softDrop" x="-10%" y="-10%" width="120%" height="120%">
+              <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#3C7405" flood-opacity="0.22" />
+            </filter>
+          </defs>
+
+          <!-- Ground Shadow -->
+          <ellipse class="ground-shadow" cx="180" cy="296" rx="126" ry="18" fill="url(#groundShadow)" />
+
+          <!-- Breathing & Bouncing Body Group -->
+          <g class="mascot-body" id="mascotBody">
+            <!-- 1. BARONGKO -->
+            <g class="char-body" id="body-barongko">
+              <path d="M 134 52 C 122 54, 114 66, 102 92 L 48 228 C 38 254, 42 276, 66 280 L 125 278 Z" fill="#5CA90D" />
+              <path d="M 142 46 C 160 40, 200 44, 218 68 L 306 232 C 318 256, 308 282, 280 282 L 78 282 C 52 282, 46 258, 58 232 L 124 72 C 130 56, 134 48, 142 46 Z" fill="url(#bodyMainGrad)" />
+              <path d="M 96 282 L 204 202 L 278 282 Z" fill="#64B60E" opacity="0.55" />
+              <path d="M 124 72 C 110 108, 72 200, 58 232 C 46 258, 52 282, 78 282 L 138 282 L 210 218 C 194 202, 166 176, 146 154 Z" fill="url(#leftFlapGrad)" opacity="0.45" />
+              <path d="M 218 68 L 306 232 C 318 256, 308 282, 280 282 L 220 282 L 166 218 C 190 198, 224 184, 256 176 Z" fill="url(#rightFlapGrad)" opacity="0.35" />
+              <path d="M 76 280 Q 152 222, 210 198" fill="none" stroke="#4D9407" stroke-width="2.2" opacity="0.28" stroke-linecap="round" />
+              <path d="M 284 280 Q 222 226, 198 205" fill="none" stroke="#4D9407" stroke-width="2" opacity="0.24" stroke-linecap="round" />
+              <path d="M 116 98 C 112 90, 118 80, 128 74 L 200 44 C 212 40, 224 46, 228 58 L 234 72 C 236 80, 230 88, 220 92 L 134 128 C 122 132, 118 124, 116 114 Z" fill="url(#headbandGrad)" filter="url(#softDrop)" />
+            </g>
+
+            <!-- 2. JALANGKOTE -->
+            <g class="char-body hidden" id="body-jalangkote">
+              <!-- Braided rim puffs -->
+              <g fill="#E57A0C" stroke="#C86205" stroke-width="1.5">
+                <ellipse cx="62" cy="236" rx="22" ry="16" transform="rotate(-35 62 236)" />
+                <ellipse cx="76" cy="196" rx="24" ry="17" transform="rotate(-48 76 196)" />
+                <ellipse cx="102" cy="158" rx="25" ry="17" transform="rotate(-42 102 158)" />
+                <ellipse cx="136" cy="126" rx="26" ry="17" transform="rotate(-25 136 126)" />
+                <ellipse cx="176" cy="108" rx="26" ry="17" transform="rotate(-8 176 108)" />
+                <ellipse cx="218" cy="106" rx="26" ry="17" transform="rotate(10 218 106)" />
+                <ellipse cx="256" cy="122" rx="25" ry="17" transform="rotate(28 256 122)" />
+                <ellipse cx="288" cy="152" rx="24" ry="16" transform="rotate(46 288 152)" />
+              </g>
+              <!-- Main half-moon pastry body -->
+              <path d="M 58 254 C 52 240, 74 170, 134 132 C 194 94, 274 114, 304 182 C 322 222, 306 254, 272 262 L 90 278 C 70 280, 62 268, 58 254 Z" fill="url(#orangeBodyGrad)" />
+            </g>
+
+            <!-- 3. LIPA SABBE (Sarung Sutra Bugis) -->
+            <g class="char-body hidden" id="body-lipasabbe">
+              <!-- Left layered silk folds -->
+              <path d="M 78 96 C 48 106, 40 248, 66 270 L 114 274 L 112 96 Z" fill="#881337" />
+              <path d="M 88 102 C 64 114, 58 242, 82 266 L 122 270 L 118 102 Z" fill="#BE185D" />
+              <!-- Main folded sarong body -->
+              <path d="M 100 100 L 280 80 L 314 244 C 318 262, 304 276, 282 276 L 106 278 C 86 278, 82 260, 86 238 Z" fill="url(#lipaGrad)" />
+              <!-- Vertical gold & purple stripes -->
+              <path d="M 124 128 L 136 276" stroke="#7E22CE" stroke-width="10" opacity="0.7" />
+              <path d="M 134 128 L 146 276" stroke="#FBBF24" stroke-width="3.5" opacity="0.9" />
+              <path d="M 252 108 L 274 274" stroke="#7E22CE" stroke-width="12" opacity="0.7" />
+              <path d="M 264 108 L 286 274" stroke="#FBBF24" stroke-width="3.5" opacity="0.9" />
+              <!-- Woven diamond motifs -->
+              <polygon points="140,224 150,238 140,252 130,238" fill="#FDE68A" opacity="0.9" />
+              <polygon points="272,218 282,232 272,246 262,232" fill="#FDE68A" opacity="0.9" />
+              <!-- Top folded flap -->
+              <path d="M 86 98 L 268 68 C 282 66, 290 74, 292 88 L 296 108 L 96 140 C 86 142, 82 132, 82 118 Z" fill="#E11D48" filter="url(#softDrop)" />
+              <path d="M 88 124 L 294 92" stroke="#FBBF24" stroke-width="7" />
+              <path d="M 90 132 L 295 100" stroke="#7E22CE" stroke-width="5" />
+            </g>
+
+            <!-- 4. PINISI MERAH PUTIH -->
+            <g class="char-body hidden" id="body-pinisi1">
+              <!-- Mast & Flag -->
+              <rect x="148" y="34" width="10" height="175" rx="5" fill="#C45B08" />
+              <path d="M 158 38 Q 182 32, 204 40 L 204 56 Q 182 50, 158 55 Z" fill="#EF4444" />
+              <path d="M 158 55 Q 182 50, 204 56 L 204 72 Q 182 66, 158 70 Z" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="0.8" />
+              <!-- Cabin -->
+              <rect x="74" y="168" width="60" height="34" rx="4" fill="#D96808" />
+              <rect x="66" y="162" width="74" height="10" rx="5" fill="#C45B08" />
+              <rect x="84" y="178" width="10" height="14" rx="2" fill="#4A2305" />
+              <rect x="100" y="178" width="10" height="14" rx="2" fill="#4A2305" />
+              <rect x="116" y="178" width="10" height="14" rx="2" fill="#4A2305" />
+              <!-- Sails -->
+              <path d="M 120 74 Q 146 118, 174 166 L 78 172 Q 108 124, 120 74 Z" fill="url(#sailGrad)" />
+              <path d="M 160 66 Q 212 104, 268 158 L 160 184 Q 178 124, 160 66 Z" fill="url(#sailGrad)" />
+              <path d="M 114 70 L 154 88" stroke="#C45B08" stroke-width="6" stroke-linecap="round" />
+              <!-- Boat Hull -->
+              <path d="M 60 198 Q 178 214, 308 142 C 314 152, 286 196, 266 238 C 254 264, 232 276, 180 276 L 122 276 C 90 276, 70 248, 60 198 Z" fill="url(#orangeBodyGrad)" />
+              <path d="M 58 198 Q 178 216, 308 142" fill="none" stroke="#C45B08" stroke-width="10" stroke-linecap="round" />
+              <path d="M 74 226 Q 178 238, 274 202" fill="none" stroke="#B85206" stroke-width="2.2" opacity="0.45" />
+              <path d="M 86 250 Q 178 258, 260 232" fill="none" stroke="#B85206" stroke-width="2.2" opacity="0.45" />
+            </g>
+
+            <!-- 5. PINISI DUA TIANG -->
+            <g class="char-body hidden" id="body-pinisi2">
+              <!-- Masts -->
+              <rect x="180" y="34" width="10" height="175" rx="5" fill="#C45B08" />
+              <rect x="236" y="66" width="9" height="145" rx="4.5" fill="#C45B08" />
+              <!-- Cabin right -->
+              <rect x="248" y="170" width="48" height="32" rx="4" fill="#D96808" />
+              <rect x="242" y="164" width="58" height="9" rx="4.5" fill="#C45B08" />
+              <rect x="256" y="178" width="9" height="12" rx="2" fill="#4A2305" />
+              <rect x="270" y="178" width="9" height="12" rx="2" fill="#4A2305" />
+              <!-- Sails -->
+              <path d="M 180 56 Q 124 102, 74 156 L 166 176 Q 172 114, 180 56 Z" fill="url(#sailGrad)" />
+              <path d="M 192 52 Q 216 106, 240 166 L 190 176 Z" fill="url(#sailGrad)" />
+              <path d="M 244 82 Q 272 118, 294 162 L 244 170 Z" fill="url(#sailGrad)" />
+              <path d="M 164 56 L 204 46" stroke="#C45B08" stroke-width="6" stroke-linecap="round" />
+              <path d="M 220 88 L 258 74" stroke="#C45B08" stroke-width="5.5" stroke-linecap="round" />
+              <!-- Boat Hull (facing left) -->
+              <path d="M 48 144 Q 176 212, 304 196 C 296 244, 276 274, 242 276 L 146 276 C 102 276, 82 246, 48 144 Z" fill="url(#orangeBodyGrad)" />
+              <path d="M 48 144 Q 176 212, 304 196" fill="none" stroke="#C45B08" stroke-width="10" stroke-linecap="round" />
+              <path d="M 78 202 Q 182 238, 290 226" fill="none" stroke="#B85206" stroke-width="2.2" opacity="0.45" />
+              <path d="M 96 234 Q 182 258, 276 250" fill="none" stroke="#B85206" stroke-width="2.2" opacity="0.45" />
+            </g>
+
+            <!-- SHARED FACE ANCHOR (repositioned per character) -->
+            <g id="faceAnchor" transform="translate(0, 0) scale(1)">
+              <!-- Cute rosy cheeks (appear gently when happy/speaking) -->
+              <g class="cheeks" id="cheeksGroup" opacity="0">
+                <ellipse cx="114" cy="204" rx="13" ry="7" fill="#FF7E8A" opacity="0.45" />
+                <ellipse cx="246" cy="204" rx="13" ry="7" fill="#FF7E8A" opacity="0.45" />
+              </g>
+
+              <!-- FACE GROUP (tracks cursor subtly) -->
+              <g class="face-group" id="faceGroup">
+              <!-- Left Eyebrow -->
+              <path id="browLeft" class="eyebrow"
+                    d="M 122 142 Q 134 134, 146 138"
+                    fill="none" stroke="#181818" stroke-width="6.5" stroke-linecap="round" />
+
+              <!-- Right Eyebrow -->
+              <path id="browRight" class="eyebrow"
+                    d="M 214 138 Q 226 134, 238 142"
+                    fill="none" stroke="#181818" stroke-width="6.5" stroke-linecap="round" />
+
+              <!-- Left Eye -->
+              <g class="eye-wrap" id="eyeLeftWrap" transform="translate(136, 178)">
+                <g class="eye-blink" id="eyeLeftBlink">
+                  <ellipse class="eye-shape" id="eyeLeft" cx="0" cy="0" rx="15" ry="20" fill="#141414" />
+                  <circle class="eye-shine" id="shineLeft" cx="-5" cy="-7" r="4.2" fill="#FFFFFF" opacity="0.88" />
+                  <circle class="eye-shine-sm" cx="4" cy="7" r="1.8" fill="#FFFFFF" opacity="0.45" />
+                </g>
+                <!-- Happy / Laughing curved eye -->
+                <path class="eye-happy" id="eyeLeftHappy" d="M -14 4 Q 0 -13, 14 4" fill="none" stroke="#141414" stroke-width="5.8" stroke-linecap="round" opacity="0" />
+                <!-- Crying squint > -->
+                <path class="eye-cry" id="eyeLeftCry" d="M -11 -9 L 9 0 L -11 9" fill="none" stroke="#141414" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" opacity="0" />
+              </g>
+
+              <!-- Right Eye -->
+              <g class="eye-wrap" id="eyeRightWrap" transform="translate(224, 178)">
+                <g class="eye-blink" id="eyeRightBlink">
+                  <ellipse class="eye-shape" id="eyeRight" cx="0" cy="0" rx="15" ry="20" fill="#141414" />
+                  <circle class="eye-shine" id="shineRight" cx="-5" cy="-7" r="4.2" fill="#FFFFFF" opacity="0.88" />
+                  <circle class="eye-shine-sm" cx="4" cy="7" r="1.8" fill="#FFFFFF" opacity="0.45" />
+                </g>
+                <!-- Happy / Laughing curved eye -->
+                <path class="eye-happy" id="eyeRightHappy" d="M -14 4 Q 0 -13, 14 4" fill="none" stroke="#141414" stroke-width="5.8" stroke-linecap="round" opacity="0" />
+                <!-- Crying squint < -->
+                <path class="eye-cry" id="eyeRightCry" d="M 11 -9 L -9 0 L 11 9" fill="none" stroke="#141414" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" opacity="0" />
+              </g>
+
+              <!-- Tears Group (for crying) -->
+              <g class="tears-group" id="tearsGroup" opacity="0">
+                <path class="tear-drop tear-l1" d="M 124 192 C 120 201, 120 207, 124 207 C 128 207, 128 201, 124 192 Z" fill="#5AC8FA" />
+                <path class="tear-drop tear-r1" d="M 236 192 C 232 201, 232 207, 236 207 C 240 207, 240 201, 236 192 Z" fill="#5AC8FA" />
+                <path class="tear-drop tear-l2" d="M 132 197 C 129 204, 129 209, 132 209 C 135 209, 135 204, 132 197 Z" fill="#8CD9FF" />
+                <path class="tear-drop tear-r2" d="M 228 197 C 225 204, 225 209, 228 209 C 231 209, 231 204, 228 197 Z" fill="#8CD9FF" />
+              </g>
+
+              <!-- MOUTH GROUP -->
+              <g class="mouth-wrap" id="mouthWrap" transform="translate(180, 198)">
+                <!-- Closed / Smile Path -->
+                <path id="mouthSmile"
+                      d="M -14 -2 Q 0 11, 14 -2"
+                      fill="none" stroke="#141414" stroke-width="5.8" stroke-linecap="round" />
+
+                <!-- Open Talking Mouth (scaled dynamically during speech) -->
+                <g id="mouthOpenGroup" opacity="0">
+                  <path id="mouthCavity"
+                        d="M -15 -2 Q 0 -5, 15 -2 Q 16 14, 0 15 Q -16 14, -15 -2 Z"
+                        fill="url(#mouthInsideGrad)" stroke="#141414" stroke-width="3.8" stroke-linejoin="round" />
+                  <ellipse id="mouthTongue" cx="0" cy="9" rx="8" ry="4.5" fill="#FF6B7D" />
+                </g>
+              </g>
+            </g>
+            </g>
+          </g>
+        </svg>
+
+        <!-- Status Pill under mascot -->
+        <div class="status-pill" id="statusPill">Tekan "Mulai Live Ngobrol" lalu langsung cerita!</div>
+      </div>
+    </main>
+
+    <!-- Bottom Voice-Only Dock -->
+    <footer class="input-dock">
+      <div class="live-controls">
+        <button type="button" class="live-btn" id="liveModeBtn">
+          <span class="live-pulse"></span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+            <line x1="12" y1="19" x2="12" y2="23"></line>
+            <line x1="8" y1="23" x2="16" y2="23"></line>
+          </svg>
+          <span id="liveModeLabel">Mulai Live Ngobrol</span>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Settings Modal (BYOK Gemini API Key) -->
+  <div class="modal-backdrop hidden" id="settingsModal">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <h2 id="modalTitle">Pengaturan Live Teman Chat</h2>
+        <button class="icon-btn" id="closeModalBtn" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="modal-body">
+        <label class="field-label" for="characterSelect">Pilih Karakter Maskot</label>
+        <select id="characterSelect" class="field-input">
+          <option value="barongko">Barongko (Kue Daun Pisang)</option>
+          <option value="jalangkote">Jalangkote (Kue Renyah)</option>
+          <option value="lipasabbe">Lipa Sabbe (Sarung Sutra Bugis)</option>
+          <option value="pinisi1">Pinisi Merah Putih</option>
+          <option value="pinisi2">Pinisi Dua Tiang</option>
+        </select>
+
+        <label class="field-label" for="providerSelect">Pilih Otak AI</label>
+        <select id="providerSelect" class="field-input">
+          <option value="gemini">Google Gemini (Gratis / AI Studio)</option>
+          <option value="openai">OpenAI (ChatGPT / GPT-4o-mini)</option>
+          <option value="claude">Anthropic (Claude 3.5 Haiku)</option>
+        </select>
+
+        <label class="field-label" for="geminiKeyInput" id="apiKeyLabel">
+          Google Gemini API Key <span class="optional">(Opsional — kosongkan untuk Mode Demo)</span>
+        </label>
+        <input
+          type="password"
+          id="geminiKeyInput"
+          class="field-input"
+          placeholder="AIzaSy..."
+        />
+        <p class="field-hint" id="apiKeyHint">
+          Ambil di <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a>. Disimpan hanya di browser kamu (<code>localStorage</code>). Kosongkan untuk <strong>Mode Demo</strong>.
+        </p>
+
+        <label class="field-label" for="chatStyleSelect">Gaya Teman Cerita</label>
+        <select id="chatStyleSelect" class="field-input">
+          <option value="akrab">Santai &amp; Akrab (seperti sahabat)</option>
+          <option value="empatik">Empatik &amp; Lembut (teman curhat)</option>
+          <option value="humoris">Kocak &amp; Humoris (suka bercanda)</option>
+          <option value="semangat">Ceria &amp; Penyemangat</option>
+        </select>
+
+        <label class="field-label" for="personaInput">Catatan Kepribadian</label>
+        <input
+          type="text"
+          id="personaInput"
+          class="field-input"
+          value="Barongko, teman cerita sehari-hari siswa SMK yang ramah, penuh apresiasi, mendukung anti-bullying, dan mengajak 7 Kebiasaan Anak Indonesia Hebat."
+        />
+
+        <label class="field-label" for="voicePresetSelect">Karakter Suara</label>
+        <select id="voicePresetSelect" class="field-input">
+          <option value="gadis_ceria">Perempuan Ceria &amp; Ramah (Default)</option>
+          <option value="kakak_lembut">Kakak Perempuan Lembut (Curhat)</option>
+          <option value="adik_imut">Suara Imut &amp; Menggemaskan</option>
+          <option value="remaja_santai">Remaja Santai &amp; Akrab</option>
+          <option value="laki_ramah">Laki-laki Ramah (Cocok u/ Pinisi)</option>
+          <option value="narator_tenang">Narator Tenang &amp; Berwibawa</option>
+          <option value="custom">Atur Manual (Slider)</option>
+        </select>
+
+        <label class="field-label" for="voiceSelect">Suara Perangkat / Browser (TTS)</label>
+        <div class="voice-row">
+          <select id="voiceSelect" class="field-input"></select>
+          <button type="button" class="btn-secondary" id="testVoiceBtn">Tes</button>
+        </div>
+        <p class="field-hint" id="voiceHint">
+          Tips: Gunakan <strong>Google Chrome</strong> (<em>Google Bahasa Indonesia</em>) atau <strong>Microsoft Edge</strong> (<em>Microsoft Gadis</em>) untuk suara perempuan Indonesia paling natural.
+        </p>
+
+        <div class="range-row">
+          <div class="range-col">
+            <label class="field-label" for="rateRange">Kecepatan: <span id="rateVal">1.0x</span></label>
+            <input type="range" id="rateRange" min="0.8" max="1.3" step="0.05" value="1.0" />
+          </div>
+          <div class="range-col">
+            <label class="field-label" for="pitchRange">Nada Suara: <span id="pitchVal">1.2</span></label>
+            <input type="range" id="pitchRange" min="0.75" max="1.5" step="0.05" value="1.2" />
+          </div>
+        </div>
+
+        <label class="toggle-row">
+          <input type="checkbox" id="autoListenToggle" checked />
+          <span>Otomatis dengar lagi setelah Barongko selesai bicara</span>
+        </label>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" id="resetHistoryBtn">Reset Cerita</button>
+        <button type="button" class="btn-secondary" id="clearKeyBtn">Hapus Key</button>
+        <button type="button" class="btn-primary" id="saveSettingsBtn">Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js?v=7"></script>
+</body>
+</html>
