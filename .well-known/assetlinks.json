@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.akdesain.twa",
+        "sha256_cert_fingerprints": ["6A:70:56:A3:7B:9F:67:B6:51:0E:5B:CC:D0:54:A2:06:A1:32:D1:EB:DC:B1:08:DA:4A:BD:13:04:12:38:B9:6F"]
+      }
+    }]
